@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarate Farm v2 · 3 Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Nunito+Sans:wght@400;600;700&family=Caveat:wght@500;600&family=Schibsted+Grotesk:wght@400;500;700;900&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Young+Serif&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ SHELL ============ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #111; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid #4da3ff; outline-offset: 2px; }
+
+#shellbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+  background: #16181c; border-bottom: 1px solid #2a2e35;
+  font-family: 'Figtree', sans-serif; font-size: 13px; color: #9aa3ad;
+}
+#shellbar .lbl { font-weight: 600; margin-right: 6px; letter-spacing: .02em; }
+#shellbar .tab {
+  padding: 7px 16px; border-radius: 6px; color: #cfd5dc; font-weight: 600; font-size: 13px;
+  background: #23262c; border: 1px solid #33373f;
+}
+#shellbar .tab:hover { background: #2c3037; }
+#shellbar .tab.on { background: #3f7d46; border-color: #3f7d46; color: #fff; }
+#shellbar .cmp { margin-left: auto; padding: 7px 14px; border-radius: 6px; background: #23262c; border: 1px solid #33373f; color: #cfd5dc; font-weight: 600; }
+#shellbar .cmp:hover { background: #2c3037; }
+.design { display: none; }
+.design.on { display: block; }
+body.solo #shellbar { display: none; }
+body:not(.solo) .design.on { margin-top: 47px; }
+
+#compare { position: fixed; inset: 0; z-index: 1000; background: #0d0e10; display: none; flex-direction: column; }
+#compare.on { display: flex; }
+#compare .cbar { display: flex; gap: 10px; align-items: center; padding: 8px 14px; background: #16181c; border-bottom: 1px solid #2a2e35; font-family: 'Figtree', sans-serif; }
+#compare select { background: #23262c; color: #e8ecf1; border: 1px solid #33373f; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 13px; }
+#compare .x { margin-left: auto; color: #cfd5dc; font-weight: 700; padding: 6px 12px; background: #23262c; border-radius: 6px; }
+#compare .panes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #2a2e35; }
+#compare iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+
+/* ======================================================
+   DESIGN A · TALIPAPA  (roadside market, sticker + ink)
+   ====================================================== */
+.da {
+  --paper: #FFFDF5; --ink: #201F1B; --grn: #3E9B3C; --straw: #F2A93B;
+  --tomato: #D8432C; --leaf-tint: #E9F3DE;
+  background: var(--paper); color: var(--ink);
+  font-family: 'Nunito Sans', sans-serif; font-size: 16px; line-height: 1.65;
+}
+.da h1, .da h2, .da h3 { font-family: 'Bricolage Grotesque', sans-serif; line-height: 1.05; }
+.da .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.da .hand { font-family: 'Caveat', cursive; }
+
+.da .nav { position: sticky; top: 47px; z-index: 50; background: var(--paper); border-bottom: 2px solid var(--ink); }
+body.solo .da .nav { top: 0; }
+.da .nav .wrap { display: flex; align-items: center; gap: 28px; padding: 10px 24px; }
+.da .nav img { height: 64px; width: auto; }
+.da .nav ul { display: flex; gap: 26px; margin-left: auto; font-weight: 700; font-size: 14.5px; }
+.da .nav ul a:hover { color: var(--grn); }
+.da .nav .cta {
+  background: var(--straw); border: 2px solid var(--ink); border-radius: 8px;
+  padding: 9px 18px; font-weight: 800; font-size: 14px; box-shadow: 3px 3px 0 var(--ink);
+}
+.da .nav .cta:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--ink); }
+
+.da .hero { padding: 64px 0 40px; text-align: center; position: relative; overflow: hidden; }
+.da .hero::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+  background: var(--leaf-tint); z-index: 0;
+}
+.da .hero > .wrap { position: relative; z-index: 1; }
+.da .hero .stamp {
+  display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--ink);
+  border-radius: 999px; padding: 6px 16px; font-weight: 800; font-size: 13px; letter-spacing: .04em;
+  text-transform: uppercase; box-shadow: 3px 3px 0 var(--ink); margin-bottom: 26px;
+}
+.da .hero .stamp .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--grn); }
+.da .hero h1 { font-size: clamp(38px, 6vw, 72px); font-weight: 800; max-width: 850px; margin: 0 auto 18px; }
+.da .hero h1 em { font-style: normal; color: var(--grn); position: relative; white-space: nowrap; }
+.da .hero h1 em::after {
+  content: ''; position: absolute; left: 2%; right: 2%; bottom: -6px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q30 2 60 6 T118 4' fill='none' stroke='%23F2A93B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+}
+.da .hero .sub { font-size: 18px; max-width: 560px; margin: 0 auto 30px; color: #4c493f; }
+.da .hero .ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+.da .btn {
+  display: inline-block; border: 2px solid var(--ink); border-radius: 10px; padding: 14px 28px;
+  font-weight: 800; font-size: 15px; box-shadow: 4px 4px 0 var(--ink); background: #fff;
+}
+.da .btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+.da .btn.grn { background: var(--grn); color: #fff; }
+.da .btn.straw { background: var(--straw); }
+.da .videoboard { position: relative; max-width: 920px; margin: 0 auto; }
+.da .videoboard video {
+  width: 100%; aspect-ratio: 16/9; object-fit: cover; border: 3px solid var(--ink);
+  border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); display: block; background: #222;
+}
+.da .videoboard .sticker {
+  position: absolute; background: #fff; border: 2px solid var(--ink); border-radius: 10px;
+  padding: 10px 16px; font-weight: 800; font-size: 14px; box-shadow: 3px 3px 0 var(--ink);
+}
+.da .videoboard .st1 { top: -18px; left: -14px; transform: rotate(-4deg); background: var(--straw); }
+.da .videoboard .st2 { bottom: -16px; right: -10px; transform: rotate(3deg); }
+.da .videoboard .st2 .hand { font-size: 19px; color: var(--tomato); font-weight: 600; }
+
+.da .ribbon { background: var(--ink); color: var(--paper); padding: 18px 0; }
+.da .ribbon .wrap { display: flex; justify-content: center; gap: 42px; flex-wrap: wrap; font-weight: 700; font-size: 14.5px; }
+.da .ribbon span b { color: var(--straw); }
+
+.da .who { padding: 90px 0; }
+.da .who .wrap { display: grid; grid-template-columns: 440px 1fr; gap: 60px; align-items: center; }
+.da .who .photo { position: relative; }
+.da .who .photo img { border: 3px solid var(--ink); border-radius: 16px; box-shadow: 8px 8px 0 var(--straw); }
+.da .who .photo .hand {
+  position: absolute; bottom: -34px; left: 10px; font-size: 24px; color: var(--tomato); transform: rotate(-2deg);
+}
+.da .eyebrow {
+  display: inline-block; font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tomato); margin-bottom: 12px;
+}
+.da .who h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; margin-bottom: 18px; }
+.da .who p { margin-bottom: 14px; color: #44413a; max-width: 520px; }
+.da .who .chips { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.da .who .chip { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 13.5px; }
+.da .who .chip.g { background: var(--leaf-tint); }
+
+.da .gal { padding: 80px 0 90px; background: var(--leaf-tint); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.da .gal .head { text-align: center; margin-bottom: 12px; }
+.da .gal h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; }
+.da .gal .head p { color: #4c493f; margin-top: 10px; }
+.da .foldertabs { display: flex; justify-content: center; gap: 0; margin: 30px 0 40px; }
+.da .foldertabs button {
+  border: 2px solid var(--ink); background: #fff; padding: 11px 26px; font-weight: 800; font-size: 14.5px;
+  border-radius: 12px 12px 0 0; border-bottom: none; position: relative; top: 2px; color: #6d6a60;
+}
+.da .foldertabs button.on { background: var(--paper); color: var(--ink); box-shadow: 0 -4px 0 var(--straw) inset; }
+.da .polagrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 34px 26px; border-top: 2px solid var(--ink); padding-top: 44px; }
+.da .pola {
+  background: #fff; border: 2px solid var(--ink); padding: 12px 12px 14px; box-shadow: 5px 5px 0 rgba(32,31,27,.22);
+  transform: rotate(var(--tilt, 0deg)); position: relative; transition: transform .25s ease;
+}
+.da .pola:hover { transform: rotate(0deg) translateY(-4px); }
+.da .pola::before {
+  content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+  width: 92px; height: 26px; background: rgba(242,169,59,.55); border: 1px solid rgba(32,31,27,.15);
+}
+.da .pola img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.da .pola .cap { font-family: 'Caveat', cursive; font-size: 21px; text-align: center; padding-top: 10px; color: #37342c; }
+.da .pola.hidden { display: none; }
+
+.da .shop { padding: 90px 0; }
+.da .shop .head { display: flex; align-items: end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 40px; }
+.da .shop h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; max-width: 520px; }
+.da .shop .head p { max-width: 380px; color: #4c493f; }
+.da .stallgrid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: stretch; }
+.da .stall {
+  border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: #fff;
+  box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column;
+}
+.da .stall img { width: 100%; height: 300px; object-fit: cover; border-bottom: 2px solid var(--ink); }
+.da .stall .body { padding: 24px 26px 28px; }
+.da .stall h3 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+.da .stall p { color: #4c493f; font-size: 15px; margin-bottom: 18px; }
+.da .veggielist { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.da .veggielist span {
+  background: var(--leaf-tint); border: 2px solid var(--ink); border-radius: 8px; padding: 6px 12px;
+  font-weight: 700; font-size: 13px;
+}
+.da .minithumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 22px; }
+.da .minithumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); border-radius: 10px; height: auto; }
+
+.da .tour { padding: 0 0 100px; }
+.da .tourcard {
+  border: 3px solid var(--ink); border-radius: 20px; background: var(--straw);
+  box-shadow: 8px 8px 0 var(--ink); display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden;
+}
+.da .tourcard video { width: 100%; height: 100%; object-fit: cover; display: block; border-right: 3px solid var(--ink); background: #222; }
+.da .tourcard .body { padding: 46px 44px; }
+.da .tourcard h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 800; margin-bottom: 14px; }
+.da .tourcard p { max-width: 440px; margin-bottom: 24px; color: #3c3021; }
+.da .tourcard .hand { font-size: 22px; color: var(--ink); display: block; margin-bottom: 18px; transform: rotate(-1.5deg); }
+
+.da footer { background: var(--ink); color: #cfcabb; padding: 60px 0 0; font-size: 14px; }
+.da footer .grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,253,245,.15); }
+.da footer img { height: 62px; width: auto; margin-bottom: 14px; }
+.da footer h5 { color: var(--straw); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+.da footer a { display: block; margin-bottom: 10px; }
+.da footer a:hover { color: #fff; }
+.da footer .fine { text-align: center; padding: 20px 0; font-size: 12.5px; color: #8d887a; }
+
+/* ======================================================
+   DESIGN B · KOOPERATIBA  (modern co-op, harvest ticket)
+   ====================================================== */
+.db {
+  --w: #FFFFFF; --mist: #F0F5EF; --pine: #175438; --leaf: #3FA34D;
+  --cala: #D7E14C; --slate: #24312A; --mut: #5B6A60;
+  background: var(--w); color: var(--slate);
+  font-family: 'Figtree', sans-serif; font-size: 16px; line-height: 1.65;
+}
+.db h1, .db h2, .db h3 { font-family: 'Schibsted Grotesk', sans-serif; line-height: 1.08; letter-spacing: -0.01em; }
+.db .mono { font-family: 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+.db .wrap { max-width: 1220px; margin: 0 auto; padding: 0 26px; }
+
+.db .topstrip { background: var(--pine); color: #d9e7dd; font-size: 12px; padding: 7px 0; }
+.db .topstrip .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.db .nav { background: var(--w); border-bottom: 1px solid #E2EAE3; position: sticky; top: 47px; z-index: 50; }
+body.solo .db .nav { top: 0; }
+.db .nav .wrap { display: flex; align-items: center; gap: 30px; padding: 12px 26px; }
+.db .nav img { height: 56px; width: auto; }
+.db .nav ul { display: flex; gap: 28px; margin-left: auto; font-weight: 600; font-size: 14.5px; color: #37473d; }
+.db .nav ul a:hover { color: var(--leaf); }
+.db .nav .cta { background: var(--pine); color: #fff; border-radius: 8px; padding: 11px 20px; font-weight: 700; font-size: 14px; }
+.db .nav .cta:hover { background: #1d6a47; }
+
+.db .hero { position: relative; height: 74vh; min-height: 520px; overflow: hidden; }
+.db .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.db .hero .shade { position: absolute; inset: 0; background: linear-gradient(75deg, rgba(10,34,22,.78) 0%, rgba(10,34,22,.35) 55%, rgba(10,34,22,.05) 100%); }
+.db .hero .content { position: absolute; left: 0; right: 0; bottom: 90px; }
+.db .hero .kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--cala); font-weight: 600; font-size: 12.5px; margin-bottom: 18px; }
+.db .hero .kicker::before { content: ''; width: 26px; height: 2px; background: var(--cala); }
+.db .hero h1 { color: #fff; font-size: clamp(36px, 5vw, 62px); font-weight: 900; max-width: 640px; margin-bottom: 18px; }
+.db .hero p { color: #dcE8de; max-width: 480px; margin-bottom: 28px; font-size: 17px; }
+.db .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.db .bt { display: inline-block; border-radius: 8px; padding: 14px 26px; font-weight: 700; font-size: 15px; }
+.db .bt.solid { background: var(--cala); color: #1e260a; }
+.db .bt.solid:hover { background: #e4ef58; }
+.db .bt.line { border: 1.5px solid rgba(255,255,255,.65); color: #fff; }
+.db .bt.line:hover { background: rgba(255,255,255,.12); }
+.db .ticket { position: absolute; left: 0; right: 0; bottom: 0; background: var(--w); border-top: 4px solid var(--cala); }
+.db .ticket .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+.db .ticket .cell { padding: 16px 22px; border-right: 1px dashed #C9D6CB; display: flex; align-items: center; gap: 12px; }
+.db .ticket .cell:first-child { padding-left: 0; }
+.db .ticket .cell:last-child { border-right: none; }
+.db .ticket .mono { font-size: 11.5px; color: var(--mut); }
+.db .ticket b { font-size: 15px; font-weight: 700; color: var(--slate); display: block; }
+
+.db .stamp {
+  display: inline-block; border: 1.5px solid var(--pine); color: var(--pine); border-radius: 4px;
+  padding: 5px 12px; font-size: 11.5px; font-weight: 600; margin-bottom: 16px;
+}
+.db section h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 900; }
+
+.db .shop { padding: 96px 0; }
+.db .shop .head { display: flex; align-items: end; justify-content: space-between; gap: 26px; flex-wrap: wrap; margin-bottom: 44px; }
+.db .shop .head p { max-width: 420px; color: var(--mut); }
+.db .prodgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 34px; }
+.db .prod { background: var(--mist); border-radius: 14px; overflow: hidden; border: 1px solid #DFE9E0; }
+.db .prod img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.db .prod .pb { padding: 16px 18px; }
+.db .prod b { font-size: 15.5px; display: block; margin-bottom: 4px; }
+.db .prod .mono { font-size: 10.5px; color: var(--mut); }
+.db .shop .more { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.db .shop .more .note { color: var(--mut); font-size: 14px; }
+
+.db .galsec { padding: 90px 0; background: var(--mist); }
+.db .galsec .head { text-align: center; max-width: 560px; margin: 0 auto 36px; }
+.db .galsec .head p { color: var(--mut); margin-top: 12px; }
+.db .pills { display: flex; justify-content: center; gap: 10px; margin-bottom: 34px; }
+.db .pills button {
+  border: 1.5px solid #C9D6CB; border-radius: 999px; padding: 9px 22px; font-weight: 600; font-size: 14px; color: var(--mut); background: var(--w);
+}
+.db .pills button.on { background: var(--pine); border-color: var(--pine); color: #fff; }
+.db .cleangrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.db .gitem { border-radius: 14px; overflow: hidden; position: relative; background: #dde6de; }
+.db .gitem img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3; transition: transform .35s ease; }
+.db .gitem:hover img { transform: scale(1.04); }
+.db .gitem .tag {
+  position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,.92); border-radius: 6px;
+  padding: 5px 10px; font-size: 11px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--pine);
+}
+.db .gitem.hidden { display: none; }
+.db .gitem.wide { grid-column: span 2; }
+.db .gitem.wide img { aspect-ratio: auto; }
+
+.db .who { padding: 96px 0; }
+.db .who .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 18px; overflow: hidden; border: 1px solid #DFE9E0; }
+.db .who .photo { min-height: 460px; }
+.db .who .photo img { width: 100%; height: 100%; object-fit: cover; }
+.db .who .body { background: var(--pine); color: #E9F1EA; padding: 60px 54px; display: flex; flex-direction: column; justify-content: center; }
+.db .who .body .stamp { border-color: var(--cala); color: var(--cala); align-self: flex-start; }
+.db .who .body h2 { color: #fff; margin-bottom: 18px; }
+.db .who .body p { color: #cfdfd2; margin-bottom: 14px; max-width: 460px; }
+.db .who .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.db .who .fact { border: 1px solid rgba(215,225,76,.35); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; }
+.db .who .fact b { display: block; color: var(--cala); font-size: 12px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+
+.db .tour { padding: 0 0 100px; }
+.db .tourban { position: relative; border-radius: 18px; overflow: hidden; min-height: 380px; display: flex; align-items: center; }
+.db .tourban video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.db .tourban .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,34,22,.82) 20%, rgba(10,34,22,.25) 75%); }
+.db .tourban .body { position: relative; padding: 60px; max-width: 560px; }
+.db .tourban h2 { color: #fff; margin-bottom: 14px; }
+.db .tourban p { color: #d9e7dd; margin-bottom: 26px; }
+
+.db footer { background: #0F2A1C; color: #9DB4A4; padding: 60px 0 0; font-size: 14px; }
+.db footer .grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.db footer img { height: 56px; width: auto; margin-bottom: 14px; }
+.db footer h5 { color: var(--cala); font-size: 11.5px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+.db footer a { display: block; margin-bottom: 10px; }
+.db footer a:hover { color: #fff; }
+.db footer .fine { text-align: center; padding: 20px 0; font-size: 12.5px; color: #6E8677; }
+
+/* ======================================================
+   DESIGN C · BAHAY KUBO  (warm dusk, bamboo + arches)
+   ====================================================== */
+.dc {
+  --soil: #2A2018; --soil2: #33281D; --cane: #C89B62; --palm: #6BA368;
+  --husk: #F3E9D2; --mango: #F5A623;
+  background: var(--soil); color: var(--husk);
+  font-family: 'Karla', sans-serif; font-size: 16.5px; line-height: 1.7;
+}
+.dc h1, .dc h2, .dc h3 { font-family: 'Young Serif', serif; font-weight: 400; line-height: 1.08; }
+.dc .wrap { max-width: 1200px; margin: 0 auto; padding: 0 26px; }
+
+.dc .nav {
+  position: sticky; top: 47px; z-index: 60; display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 28px; background: rgba(42,32,24,.85); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(200,155,98,.25);
+}
+body.solo .dc .nav { top: 0; }
+.dc .nav img { height: 58px; width: auto; }
+.dc .nav .right { display: flex; align-items: center; gap: 26px; }
+.dc .nav .links { display: flex; gap: 26px; font-weight: 700; font-size: 14.5px; }
+.dc .nav .links a:hover { color: var(--mango); }
+.dc .nav .ordr { border: 1.5px solid var(--mango); color: var(--mango); border-radius: 999px; padding: 9px 20px; font-weight: 700; font-size: 14px; }
+.dc .nav .ordr:hover { background: var(--mango); color: var(--soil); }
+.dc .burger { display: none; flex-direction: column; gap: 5px; padding: 10px; }
+.dc .burger span { width: 26px; height: 2.5px; background: var(--husk); border-radius: 2px; transition: all .25s ease; }
+.dc .menu {
+  position: fixed; inset: 0; z-index: 55; background: rgba(42,32,24,.97); display: none;
+  align-items: center; justify-content: center; text-align: center;
+}
+.dc .menu.on { display: flex; }
+.dc .menu ul li { margin: 4px 0; }
+.dc .menu ul a { font-family: 'Young Serif', serif; font-size: clamp(30px, 5vw, 52px); color: var(--husk); display: inline-block; padding: 8px 20px; }
+.dc .menu ul a:hover { color: var(--mango); }
+.dc .menu .meta { margin-top: 34px; color: var(--cane); font-size: 14px; }
+
+.dc .hero { position: relative; height: 88vh; min-height: 560px; overflow: hidden; }
+.dc .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dc .hero .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(42,32,24,.96) 4%, rgba(42,32,24,.35) 45%, rgba(42,32,24,.25) 100%); }
+.dc .hero .content { position: absolute; left: 0; right: 0; bottom: 64px; }
+.dc .hero .loc { color: var(--mango); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 12.5px; margin-bottom: 20px; }
+.dc .hero h1 { font-size: clamp(40px, 5.6vw, 74px); max-width: 760px; margin-bottom: 22px; }
+.dc .hero h1 em { font-style: normal; color: var(--mango); }
+.dc .hero p { max-width: 480px; color: #E2D5B8; margin-bottom: 30px; font-size: 17.5px; }
+.dc .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.dc .cbt { display: inline-block; border-radius: 999px; padding: 14px 30px; font-weight: 700; font-size: 15px; }
+.dc .cbt.mango { background: var(--mango); color: #2c1e05; }
+.dc .cbt.mango:hover { background: #ffb63f; }
+.dc .cbt.ghost { border: 1.5px solid rgba(243,233,210,.5); color: var(--husk); }
+.dc .cbt.ghost:hover { background: rgba(243,233,210,.12); }
+
+.dc .marquee { overflow: hidden; border-top: 1px solid rgba(200,155,98,.3); border-bottom: 1px solid rgba(200,155,98,.3); padding: 15px 0; background: var(--soil2); }
+.dc .marquee .track { display: flex; gap: 0; width: max-content; animation: dcslide 30s linear infinite; }
+.dc .marquee span { font-family: 'Young Serif', serif; font-size: 17px; color: var(--cane); padding: 0 26px; white-space: nowrap; }
+.dc .marquee span::after { content: '✦'; color: var(--mango); margin-left: 52px; font-size: 13px; }
+@keyframes dcslide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.dc .galsec { padding: 96px 0; }
+.dc .galsec .head { display: flex; align-items: end; justify-content: space-between; gap: 26px; flex-wrap: wrap; margin-bottom: 40px; }
+.dc .galsec h2 { font-size: clamp(32px, 4vw, 54px); max-width: 520px; }
+.dc .seg { display: inline-flex; border: 1.5px solid rgba(200,155,98,.5); border-radius: 999px; padding: 4px; }
+.dc .seg button { border-radius: 999px; padding: 9px 22px; color: var(--cane); font-weight: 700; font-size: 14px; }
+.dc .seg button.on { background: var(--cane); color: var(--soil); }
+.dc .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 14px; }
+.dc .mitem { position: relative; overflow: hidden; border-radius: 12px; }
+.dc .mitem.tall { grid-row: span 2; }
+.dc .mitem.wide { grid-column: span 2; }
+.dc .mitem img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.dc .mitem:hover img { transform: scale(1.05); }
+.dc .mitem .cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; font-size: 13px; color: var(--husk);
+  background: linear-gradient(0deg, rgba(42,32,24,.85), transparent); opacity: 0; transition: opacity .3s ease;
+}
+.dc .mitem:hover .cap { opacity: 1; }
+.dc .mitem.hidden { display: none; }
+
+.dc .who { padding: 40px 0 100px; }
+.dc .who .wrap { display: grid; grid-template-columns: 420px 1fr; gap: 70px; align-items: center; }
+.dc .who .photo img { border-radius: 16px; border: 1px solid rgba(200,155,98,.4); }
+.dc .kick { color: var(--mango); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 12px; display: block; margin-bottom: 16px; }
+.dc .who h2 { font-size: clamp(30px, 3.6vw, 48px); margin-bottom: 20px; }
+.dc .who p { color: #DCCFB2; margin-bottom: 14px; max-width: 540px; }
+.dc .who .marks { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 26px; }
+.dc .who .mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; color: var(--husk); }
+.dc .who .mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--palm); flex-shrink: 0; }
+
+.dc .duo { padding: 0 0 110px; }
+.dc .duo .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dc .panel { position: relative; border-radius: 18px; overflow: hidden; min-height: 480px; display: flex; align-items: flex-end; }
+.dc .panel img, .dc .panel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dc .panel .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(42,32,24,.93) 12%, rgba(42,32,24,.15) 60%); }
+.dc .panel .body { position: relative; padding: 40px 38px; }
+.dc .panel h3 { font-size: clamp(26px, 2.6vw, 36px); margin-bottom: 10px; }
+.dc .panel p { color: #E2D5B8; font-size: 15.5px; margin-bottom: 22px; max-width: 380px; }
+
+.dc footer { background: #221A12; color: #B7A88C; padding: 64px 0 0; font-size: 14px; }
+.dc footer .grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; padding-bottom: 42px; border-bottom: 1px solid rgba(200,155,98,.2); }
+.dc footer img { height: 60px; width: auto; margin-bottom: 14px; }
+.dc footer h5 { color: var(--mango); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+.dc footer a { display: block; margin-bottom: 10px; }
+.dc footer a:hover { color: var(--husk); }
+.dc footer .fine { text-align: center; padding: 20px 0; font-size: 12.5px; color: #7C7159; }
+
+/* ============ REVEAL + RESPONSIVE ============ */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .dc .marquee .track { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 980px) {
+  .dc .nav .links { display: none; }
+  .dc .burger { display: flex; }
+  .db .prodgrid { grid-template-columns: repeat(2, 1fr); }
+  .db .cleangrid { grid-template-columns: repeat(2, 1fr); }
+  .dc .mosaic { grid-template-columns: repeat(2, 1fr); }
+  .da .who .wrap, .db .who .wrap, .dc .who .wrap { grid-template-columns: 1fr; }
+  .da .stallgrid, .dc .duo .wrap { grid-template-columns: 1fr; }
+  .da .tourcard { grid-template-columns: 1fr; }
+  .da .tourcard video { border-right: none; border-bottom: 3px solid var(--ink); max-height: 320px; }
+  .db .who .photo { min-height: 340px; }
+  .dc .who .photo { max-width: 380px; }
+}
+@media (max-width: 640px) {
+  .da .nav ul, .db .nav ul { display: none; }
+  .db .topstrip { display: none; }
+  .db .ticket .wrap { grid-template-columns: 1fr; }
+  .db .ticket .cell { border-right: none; border-bottom: 1px dashed #C9D6CB; padding: 10px 0; }
+  .db .hero { height: auto; min-height: 0; padding-bottom: 150px; position: relative; }
+  .db .hero .content { position: relative; bottom: auto; padding-top: 340px; }
+  .db .cleangrid { grid-template-columns: 1fr; }
+  .db .gitem.wide { grid-column: span 1; }
+  .dc .mosaic { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+  .dc .mitem.wide, .dc .mitem.tall { grid-column: span 1; grid-row: span 1; }
+  #compare .panes { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="shellbar">
+  <span class="lbl">Sarate v2</span>
+  <button class="tab on" data-d="dA">A · Talipapa</button>
+  <button class="tab" data-d="dB">B · Kooperatiba</button>
+  <button class="tab" data-d="dC">C · Bahay Kubo</button>
+  <button class="cmp" id="cmpbtn">⇔ Compare</button>
+</div>
+
+<!-- ==================== DESIGN A ==================== -->
+<div class="design da on" id="dA">
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="#dA"><img src="assets/sarate-logo-real.png" alt="Sarate Agricultural Farm logo"></a>
+      <ul>
+        <li><a href="#a-who">Our Farm</a></li>
+        <li><a href="#a-gal">Gallery</a></li>
+        <li><a href="#a-shop">Produce</a></li>
+        <li><a href="#a-tour">Farm Tours</a></li>
+      </ul>
+      <a class="cta" href="#a-shop">Order Fresh</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="stamp"><span class="dot"></span> Certified Organic · San Pablo City, Laguna</div>
+      <h1>The gulay here is picked <em>the same morning</em> you buy it.</h1>
+      <p class="sub">Sarate Agricultural Farm is a family farm and roadside stand. Order for pickup or delivery, or come walk the rows yourself.</p>
+      <div class="ctas">
+        <a class="btn grn" href="#a-shop">Shop Our Produce</a>
+        <a class="btn" href="#a-tour">Book a Farm Tour</a>
+      </div>
+      <div class="videoboard">
+        <video src="assets/video/hero-farm-owner.mp4" poster="assets/video/hero-farm-owner-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="sticker st1">From our own fields</div>
+        <div class="sticker st2"><span class="hand">shot right here on our farm</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ribbon">
+    <div class="wrap">
+      <span><b>1.6K+</b> neighbors follow our harvests</span>
+      <span><b>Certified</b> organic farm</span>
+      <span><b>Pickup or delivery</b>, pay when you get it</span>
+    </div>
+  </div>
+
+  <section class="who rv" id="a-who">
+    <div class="wrap">
+      <div class="photo">
+        <img src="assets/who-we-are.jpg" alt="The Sarate farm owner standing in front of the greenhouse">
+        <span class="hand">the hands behind your harvest</span>
+      </div>
+      <div>
+        <span class="eyebrow">Who We Are</span>
+        <h2>A family farm that grew from a roadside stand.</h2>
+        <p>Sarate Agricultural Farm is a family-run operation in San Pablo City, Laguna. We grow fruits and vegetables the way we'd want them grown for our own table, from seedling to harvest, without synthetic shortcuts.</p>
+        <p>What started as a stand by the road is now a certified organic farm that takes orders, delivers nearby, and hosts farm tours. The small-farm feel never left.</p>
+        <div class="chips">
+          <span class="chip g">Certified Organic</span>
+          <span class="chip">Family-Run</span>
+          <span class="chip g">San Pablo City, Laguna</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gal rv" id="a-gal">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Farm Album</span>
+        <h2>Life at Sarate Farm</h2>
+        <p>Real photos from our farm and the people who visit it.</p>
+      </div>
+      <div class="foldertabs" role="tablist" aria-label="Gallery categories">
+        <button class="on" data-cat="events">Events and Activities</button>
+        <button data-cat="produce">Fruits and Vegetables</button>
+      </div>
+      <div class="polagrid" id="a-polagrid">
+        <figure class="pola" data-cat="events" style="--tilt:-1.6deg">
+          <img src="assets/gallery/events/img_8538.jpg" alt="Visitors taking a group selfie at the bamboo pavilion" loading="lazy">
+          <figcaption class="cap">selfie time at the pavilion</figcaption>
+        </figure>
+        <figure class="pola" data-cat="events" style="--tilt:1.2deg">
+          <img src="assets/gallery/events/img_8540.jpg" alt="Tour group walking the crop rows under coconut palms" loading="lazy">
+          <figcaption class="cap">walking the rows</figcaption>
+        </figure>
+        <figure class="pola" data-cat="events" style="--tilt:-.8deg">
+          <img src="assets/gallery/events/img_8542.jpg" alt="Visitors sharing refreshments at the bamboo pavilion" loading="lazy">
+          <figcaption class="cap">merienda at the pavilion</figcaption>
+        </figure>
+        <figure class="pola" data-cat="events" style="--tilt:1.8deg">
+          <img src="assets/gallery/events/img_8544.jpg" alt="Group photo of farm visitors inside the bamboo pavilion" loading="lazy">
+          <figcaption class="cap">Extension Partners Forum 2025</figcaption>
+        </figure>
+        <figure class="pola hidden" data-cat="produce" style="--tilt:1.4deg">
+          <img src="assets/gallery/raw/fb-passionflower-526.jpg" alt="Passion fruit flower in bloom at the farm" loading="lazy">
+          <figcaption class="cap">passion fruit in bloom</figcaption>
+        </figure>
+        <figure class="pola hidden" data-cat="produce" style="--tilt:-1.2deg">
+          <img src="assets/gallery/raw/thumb-greens-1.jpg" alt="Leafy green vegetable beds" loading="lazy">
+          <figcaption class="cap">leafy green beds</figcaption>
+        </figure>
+        <figure class="pola hidden" data-cat="produce" style="--tilt:.9deg">
+          <img src="assets/gallery/raw/thumb-chard-1.jpg" alt="Rows of leafy vegetables ready for harvest" loading="lazy">
+          <figcaption class="cap">ready for harvest</figcaption>
+        </figure>
+        <figure class="pola hidden" data-cat="produce" style="--tilt:-1.7deg">
+          <img src="assets/gallery/raw/thumb-signage.jpg" alt="Hand-lettered produce signage at the farm stand" loading="lazy">
+          <figcaption class="cap">at the stand</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop rv" id="a-shop">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">This Week's Harvest</span>
+          <h2>Buy it the day it's picked.</h2>
+        </div>
+        <p>Availability changes with the season. Browse the full list on our produce page, order as a guest, and pay when you receive it.</p>
+      </div>
+      <div class="stallgrid">
+        <div class="stall">
+          <img src="assets/gallery/raw/thumb-greens-2.jpg" alt="Fresh leafy greens from the Sarate harvest">
+          <div class="body">
+            <h3>Fresh from the fields this season</h3>
+            <p>Grown here, picked here, sold here. No cold storage, no long truck rides.</p>
+            <div class="veggielist">
+              <span>Native Eggplant</span><span>Native Tomatoes</span><span>Kangkong</span>
+              <span>Pechay</span><span>Mustard Greens</span><span>String Beans</span><span>Fresh Herbs</span>
+            </div>
+            <a class="btn grn" href="#">See All Produce &amp; Order</a>
+          </div>
+        </div>
+        <div class="stall">
+          <div class="minithumbs">
+            <img src="assets/gallery/raw/thumb-chard-2.jpg" alt="Packed fresh vegetables from the farm" loading="lazy">
+            <img src="assets/gallery/raw/thumb-greens-3.jpg" alt="Fresh produce packed for pickup" loading="lazy">
+          </div>
+          <div class="body">
+            <h3>How ordering works</h3>
+            <p>Message us or order through the site as a guest. Choose pickup at the stand or delivery nearby, and pay in cash or GCash when your order reaches you. No account needed.</p>
+            <a class="btn straw" href="#">Read the Ordering Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rv" id="a-tour">
+    <div class="wrap">
+      <div class="tourcard">
+        <video src="assets/gallery/video/visitors-clip.mp4" poster="assets/gallery/video/visitors-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="body">
+          <span class="eyebrow">Farm Tours</span>
+          <h2>Come see where your food grows.</h2>
+          <span class="hand">school groups, co-ops, and barkadas all welcome</span>
+          <p>Walk the rows, meet the family, and take home produce you picked yourself. Tours run on a schedule with limited slots per group.</p>
+          <a class="btn" href="#">Book a Farm Tour</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <img src="assets/sarate-logo-real.png" alt="Sarate Agricultural Farm logo">
+          <p>Organic fruits and vegetables, grown by hand in San Pablo City, Laguna.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="#a-who">Our Farm</a>
+          <a href="#a-gal">Gallery</a>
+          <a href="#a-shop">Produce</a>
+          <a href="#a-tour">Farm Tours</a>
+        </div>
+        <div>
+          <h5>Talk to Us</h5>
+          <a href="tel:09998894498">0999 889 4498</a>
+          <a href="mailto:sarateagriculturalfarm@gmail.com">sarateagriculturalfarm@gmail.com</a>
+          <a href="https://www.facebook.com/profile.php?id=100091955934218" target="_blank" rel="noopener">Facebook</a>
+          <p>CG Brion Village, Brgy. San Lucas 1, San Pablo City, Laguna</p>
+        </div>
+      </div>
+      <div class="fine">© 2026 Sarate Agricultural Farm. Organic produce and farm tours, San Pablo City, Laguna.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== DESIGN B ==================== -->
+<div class="design db" id="dB">
+
+  <div class="topstrip">
+    <div class="wrap">
+      <span class="mono">Certified organic · San Pablo City, Laguna</span>
+      <span class="mono">0999 889 4498 · Pickup or delivery</span>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="wrap">
+      <a href="#dB"><img src="assets/sarate-logo-real.png" alt="Sarate Agricultural Farm logo"></a>
+      <ul>
+        <li><a href="#b-shop">Produce</a></li>
+        <li><a href="#b-gal">Gallery</a></li>
+        <li><a href="#b-who">Our Farm</a></li>
+        <li><a href="#b-tour">Farm Tours</a></li>
+      </ul>
+      <a class="cta" href="#b-shop">Order Produce</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <video src="assets/video/hero-farm-owner.mp4" poster="assets/video/hero-farm-owner-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="shade"></div>
+    <div class="content">
+      <div class="wrap">
+        <span class="kicker mono">Sarate Agricultural Farm</span>
+        <h1>Certified organic, grown right here in San Pablo.</h1>
+        <p>Order fresh vegetables for pickup or delivery, or book a visit and harvest your own.</p>
+        <div class="ctas">
+          <a class="bt solid" href="#b-shop">Shop This Week's Harvest</a>
+          <a class="bt line" href="#b-tour">Book a Farm Tour</a>
+        </div>
+      </div>
+    </div>
+    <div class="ticket">
+      <div class="wrap">
+        <div class="cell"><div><span class="mono">Status</span><b>Certified organic farm</b></div></div>
+        <div class="cell"><div><span class="mono">Community</span><b>1.6K+ followers on Facebook</b></div></div>
+        <div class="cell"><div><span class="mono">Fulfillment</span><b>Pickup or delivery, pay on arrival</b></div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="shop rv" id="b-shop">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="stamp mono">This week at the stand</span>
+          <h2>Fresh produce, picked to order.</h2>
+        </div>
+        <p>Availability changes with the season, so the full list lives on our produce page. Order as a guest, no account needed.</p>
+      </div>
+      <div class="prodgrid">
+        <div class="prod">
+          <img src="assets/gallery/raw/thumb-greens-2.jpg" alt="Crates of fresh leafy greens" loading="lazy">
+          <div class="pb"><b>Leafy Greens</b><span class="mono">Pechay · Mustard · Kangkong</span></div>
+        </div>
+        <div class="prod">
+          <img src="assets/gallery/raw/thumb-chard-1.jpg" alt="Vegetables for sale at the farm stand" loading="lazy">
+          <div class="pb"><b>Native Vegetables</b><span class="mono">Eggplant · Tomatoes</span></div>
+        </div>
+        <div class="prod">
+          <img src="assets/gallery/raw/thumb-chard-2.jpg" alt="Packed fresh vegetables" loading="lazy">
+          <div class="pb"><b>Beans &amp; More</b><span class="mono">String beans · Herbs</span></div>
+        </div>
+        <div class="prod">
+          <img src="assets/gallery/raw/fb-passionflower-526.jpg" alt="Passion fruit flower at the farm" loading="lazy">
+          <div class="pb"><b>Seasonal Fruit</b><span class="mono">What the season gives</span></div>
+        </div>
+      </div>
+      <div class="more">
+        <a class="bt solid" style="background:var(--pine);color:#fff;" href="#">Browse All Produce &amp; Order</a>
+        <span class="note">Pay in cash or GCash when your order reaches you.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="galsec rv" id="b-gal">
+    <div class="wrap">
+      <div class="head">
+        <span class="stamp mono">Gallery</span>
+        <h2>From our fields and our visitors</h2>
+        <p>Photos from the farm, the stand, and the groups who come through.</p>
+      </div>
+      <div class="pills" role="tablist" aria-label="Gallery categories">
+        <button class="on" data-cat="all">All</button>
+        <button data-cat="events">Events and Activities</button>
+        <button data-cat="produce">Fruits and Vegetables</button>
+      </div>
+      <div class="cleangrid" id="b-grid">
+        <div class="gitem wide" data-cat="events">
+          <img src="assets/gallery/events/img_8544.jpg" alt="Group photo of visitors at the pavilion with the Sarate screen" loading="lazy">
+          <span class="tag">Events</span>
+        </div>
+        <div class="gitem" data-cat="events">
+          <img src="assets/gallery/events/img_8538.jpg" alt="Visitors at the bamboo pavilion" loading="lazy">
+          <span class="tag">Events</span>
+        </div>
+        <div class="gitem" data-cat="produce">
+          <img src="assets/gallery/raw/thumb-signage.jpg" alt="Vegetables for sale signage at the stand" loading="lazy">
+          <span class="tag">Produce</span>
+        </div>
+        <div class="gitem" data-cat="events">
+          <img src="assets/gallery/events/img_8540.jpg" alt="Tour group walking under coconut palms" loading="lazy">
+          <span class="tag">Events</span>
+        </div>
+        <div class="gitem" data-cat="produce">
+          <img src="assets/gallery/raw/thumb-greens-1.jpg" alt="Fresh greens at the stand table" loading="lazy">
+          <span class="tag">Produce</span>
+        </div>
+        <div class="gitem" data-cat="produce">
+          <img src="assets/gallery/raw/thumb-greens-3.jpg" alt="Fresh produce packed in trays" loading="lazy">
+          <span class="tag">Produce</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who rv" id="b-who">
+    <div class="wrap">
+      <div class="photo">
+        <img src="assets/who-we-are.jpg" alt="The Sarate farm owner at the farm">
+      </div>
+      <div class="body">
+        <span class="stamp mono">Who we are</span>
+        <h2>A family farm, certified organic.</h2>
+        <p>Sarate Agricultural Farm is family-run. We grow fruits and vegetables in San Pablo City the way we'd want them grown for our own table.</p>
+        <p>What started as a roadside stand is now a certified organic farm with guest ordering, delivery, and farm tours. The small-farm feel stayed.</p>
+        <div class="facts">
+          <div class="fact"><b>Location</b>Brgy. San Lucas 1, San Pablo City</div>
+          <div class="fact"><b>Practice</b>Certified organic growing</div>
+          <div class="fact"><b>Ordering</b>Guest checkout, no accounts</div>
+          <div class="fact"><b>Payment</b>Cash or GCash on arrival</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour rv" id="b-tour">
+    <div class="wrap">
+      <div class="tourban">
+        <video src="assets/gallery/video/visitors-clip.mp4" poster="assets/gallery/video/visitors-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="shade"></div>
+        <div class="body">
+          <span class="stamp mono" style="border-color:var(--cala);color:var(--cala);">Farm tours</span>
+          <h2>Spend a morning where your food grows.</h2>
+          <p>Group visits walk the rows, meet the family, and pick produce to take home. Slots are limited per schedule, so book ahead.</p>
+          <a class="bt solid" href="#">Book a Farm Tour</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <img src="assets/sarate-logo-real.png" alt="Sarate Agricultural Farm logo">
+          <p>Organic fruits and vegetables, grown by hand in San Pablo City, Laguna.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="#b-shop">Produce</a>
+          <a href="#b-gal">Gallery</a>
+          <a href="#b-who">Our Farm</a>
+          <a href="#b-tour">Farm Tours</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="tel:09998894498">0999 889 4498</a>
+          <a href="mailto:sarateagriculturalfarm@gmail.com">sarateagriculturalfarm@gmail.com</a>
+          <a href="https://www.facebook.com/profile.php?id=100091955934218" target="_blank" rel="noopener">Facebook</a>
+          <p>CG Brion Village, Brgy. San Lucas 1, San Pablo City, Laguna</p>
+        </div>
+      </div>
+      <div class="fine">© 2026 Sarate Agricultural Farm. Organic produce and farm tours, San Pablo City, Laguna.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== DESIGN C ==================== -->
+<div class="design dc" id="dC">
+
+  <nav class="nav">
+    <a href="#dC"><img src="assets/sarate-logo-real.png" alt="Sarate Agricultural Farm logo"></a>
+    <div class="right">
+      <ul class="links">
+        <li><a href="#c-gal">Gallery</a></li>
+        <li><a href="#c-who">Who We Are</a></li>
+        <li><a href="#c-duo">Produce</a></li>
+        <li><a href="#c-duo">Farm Tours</a></li>
+      </ul>
+      <a class="ordr" href="#c-duo">Order Fresh Produce</a>
+      <button class="burger" id="c-burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="menu" id="c-menu">
+    <div>
+      <ul>
+        <li><a href="#c-gal" class="c-mlink">Gallery</a></li>
+        <li><a href="#c-who" class="c-mlink">Who We Are</a></li>
+        <li><a href="#c-duo" class="c-mlink">Fresh Produce</a></li>
+        <li><a href="#c-duo" class="c-mlink">Farm Tours</a></li>
+      </ul>
+      <p class="meta">CG Brion Village, Brgy. San Lucas 1, San Pablo City, Laguna · 0999 889 4498</p>
+    </div>
+  </div>
+
+  <header class="hero">
+    <video src="assets/video/hero-farm-owner.mp4" poster="assets/video/hero-farm-owner-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="shade"></div>
+    <div class="content">
+      <div class="wrap">
+        <p class="loc">San Pablo City · Laguna</p>
+        <h1>Where your vegetables spend <em>their whole life.</em></h1>
+        <p>One family farm, certified organic. Open for orders, open for visits.</p>
+        <div class="ctas">
+          <a class="cbt mango" href="#c-duo">Shop Our Produce</a>
+          <a class="cbt ghost" href="#c-duo">Book a Farm Tour</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Native Eggplant</span><span>Kangkong</span><span>Pechay</span><span>Native Tomatoes</span><span>String Beans</span><span>Mustard Greens</span><span>Fresh Herbs</span><span>Certified Organic</span>
+      <span>Native Eggplant</span><span>Kangkong</span><span>Pechay</span><span>Native Tomatoes</span><span>String Beans</span><span>Mustard Greens</span><span>Fresh Herbs</span><span>Certified Organic</span>
+    </div>
+  </div>
+
+  <section class="galsec rv" id="c-gal">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="kick">The Farm Album</span>
+          <h2>Come look around first.</h2>
+        </div>
+        <div class="seg" role="tablist" aria-label="Gallery categories">
+          <button class="on" data-cat="events">Events and Activities</button>
+          <button data-cat="produce">Fruits and Vegetables</button>
+        </div>
+      </div>
+      <div class="mosaic" id="c-mosaic">
+        <div class="mitem arch tall" data-cat="events">
+          <img src="assets/gallery/events/img_8538.jpg" alt="Visitors gathered at the bamboo pavilion" loading="lazy">
+          <div class="cap">Visitors at the bamboo pavilion</div>
+        </div>
+        <div class="mitem wide" data-cat="events">
+          <img src="assets/gallery/events/img_8545.jpg" alt="Group with fresh produce bags at the farm entrance" loading="lazy">
+          <div class="cap">Take-home harvest after the tour</div>
+        </div>
+        <div class="mitem" data-cat="events">
+          <img src="assets/gallery/events/img_8542.jpg" alt="Refreshments at the open-air pavilion" loading="lazy">
+          <div class="cap">Merienda after the walk</div>
+        </div>
+        <div class="mitem" data-cat="events">
+          <img src="assets/gallery/events/img_8540.jpg" alt="Tour group walking under coconut palms" loading="lazy">
+          <div class="cap">Walking the rows</div>
+        </div>
+        <div class="mitem wide" data-cat="events">
+          <img src="assets/gallery/events/img_8544.jpg" alt="Group photo inside the pavilion" loading="lazy">
+          <div class="cap">Extension Partners Forum 2025 visit</div>
+        </div>
+        <div class="mitem arch tall hidden" data-cat="produce">
+          <img src="assets/gallery/raw/fb-passionflower-526.jpg" alt="Passion fruit flower in bloom" loading="lazy">
+          <div class="cap">Passion fruit in bloom</div>
+        </div>
+        <div class="mitem hidden" data-cat="produce">
+          <img src="assets/gallery/raw/thumb-greens-1.jpg" alt="Leafy greens growing in beds" loading="lazy">
+          <div class="cap">Leafy green beds</div>
+        </div>
+        <div class="mitem hidden" data-cat="produce">
+          <img src="assets/gallery/raw/thumb-chard-1.jpg" alt="Vegetable rows ready for picking" loading="lazy">
+          <div class="cap">Ready for picking</div>
+        </div>
+        <div class="mitem hidden" data-cat="produce">
+          <img src="assets/gallery/raw/thumb-greens-2.jpg" alt="Fresh green harvest" loading="lazy">
+          <div class="cap">Morning harvest</div>
+        </div>
+        <div class="mitem hidden" data-cat="produce">
+          <img src="assets/gallery/raw/thumb-signage.jpg" alt="Produce signage at the stand" loading="lazy">
+          <div class="cap">At the stand</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who rv" id="c-who">
+    <div class="wrap">
+      <div class="photo">
+        <img src="assets/who-we-are.jpg" alt="The Sarate farm owner in front of the greenhouse">
+      </div>
+      <div>
+        <span class="kick">Who We Are</span>
+        <h2>One family. One farm. Grown by hand.</h2>
+        <p>Sarate Agricultural Farm is a family-run operation in San Pablo City, Laguna. Every crop here goes from seedling to harvest under the same pairs of hands, without synthetic shortcuts.</p>
+        <p>The roadside stand came first. The certified organic farm, the deliveries, and the farm tours all grew out of it.</p>
+        <div class="marks">
+          <span class="mark"><i></i>Certified organic</span>
+          <span class="mark"><i></i>Family-run</span>
+          <span class="mark"><i></i>Open for visits</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="duo rv" id="c-duo">
+    <div class="wrap">
+      <div class="panel">
+        <img src="assets/gallery/raw/thumb-greens-3.jpg" alt="Fresh vegetables from the farm" loading="lazy">
+        <div class="shade"></div>
+        <div class="body">
+          <span class="kick">Fresh Produce</span>
+          <h3>Order today's harvest.</h3>
+          <p>Browse what's in season, order as a guest, and pay in cash or GCash when it reaches you. Pickup or nearby delivery.</p>
+          <a class="cbt mango" href="#">Shop Our Produce</a>
+        </div>
+      </div>
+      <div class="panel">
+        <video src="assets/gallery/video/visitors-clip.mp4" poster="assets/gallery/video/visitors-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="shade"></div>
+        <div class="body">
+          <span class="kick">Farm Tours</span>
+          <h3>Visit the farm yourself.</h3>
+          <p>Walk the rows, meet the family, and take home produce you picked. Group slots are limited, book ahead.</p>
+          <a class="cbt ghost" href="#">Book a Farm Tour</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <img src="assets/sarate-logo-real.png" alt="Sarate Agricultural Farm logo">
+          <p>Organic fruits and vegetables, grown by hand in San Pablo City, Laguna.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="#c-gal">Gallery</a>
+          <a href="#c-who">Who We Are</a>
+          <a href="#c-duo">Fresh Produce</a>
+          <a href="#c-duo">Farm Tours</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="tel:09998894498">0999 889 4498</a>
+          <a href="mailto:sarateagriculturalfarm@gmail.com">sarateagriculturalfarm@gmail.com</a>
+          <a href="https://www.facebook.com/profile.php?id=100091955934218" target="_blank" rel="noopener">Facebook</a>
+          <p>CG Brion Village, Brgy. San Lucas 1, San Pablo City, Laguna</p>
+        </div>
+      </div>
+      <div class="fine">© 2026 Sarate Agricultural Farm. Organic produce and farm tours, San Pablo City, Laguna.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== COMPARE ==================== -->
+<div id="compare" aria-hidden="true">
+  <div class="cbar">
+    <select id="cmpL">
+      <option value="a">A · Talipapa</option>
+      <option value="b" selected>B · Kooperatiba</option>
+      <option value="c">C · Bahay Kubo</option>
+    </select>
+    <select id="cmpR">
+      <option value="a">A · Talipapa</option>
+      <option value="b">B · Kooperatiba</option>
+      <option value="c" selected>C · Bahay Kubo</option>
+    </select>
+    <button class="x" id="cmpx">✕ Close</button>
+  </div>
+  <div class="panes">
+    <iframe id="frL" title="Left design"></iframe>
+    <iframe id="frR" title="Right design"></iframe>
+  </div>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var solo = params.get('d');
+  var map = { a: 'dA', b: 'dB', c: 'dC' };
+
+  function activate(id) {
+    document.querySelectorAll('.design').forEach(function (d) {
+      var on = d.id === id;
+      d.classList.toggle('on', on);
+      d.querySelectorAll('video').forEach(function (v) { on ? v.play().catch(function(){}) : v.pause(); });
+    });
+    document.querySelectorAll('#shellbar .tab').forEach(function (t) {
+      t.classList.toggle('on', t.dataset.d === id);
+    });
+    window.scrollTo(0, 0);
+    revealCheck();
+  }
+
+  if (solo && map[solo]) {
+    document.body.classList.add('solo');
+    activate(map[solo]);
+  }
+
+  document.querySelectorAll('#shellbar .tab').forEach(function (t) {
+    t.addEventListener('click', function () { activate(t.dataset.d); });
+  });
+
+  // compare
+  var cmp = document.getElementById('compare');
+  function loadFrames() {
+    var base = location.pathname + '?d=';
+    document.getElementById('frL').src = base + document.getElementById('cmpL').value;
+    document.getElementById('frR').src = base + document.getElementById('cmpR').value;
+  }
+  document.getElementById('cmpbtn').addEventListener('click', function () {
+    cmp.classList.add('on'); cmp.setAttribute('aria-hidden', 'false'); loadFrames();
+  });
+  document.getElementById('cmpx').addEventListener('click', function () {
+    cmp.classList.remove('on'); cmp.setAttribute('aria-hidden', 'true');
+    document.getElementById('frL').src = ''; document.getElementById('frR').src = '';
+  });
+  document.getElementById('cmpL').addEventListener('change', loadFrames);
+  document.getElementById('cmpR').addEventListener('change', loadFrames);
+
+  // gallery filters
+  function wireFilter(btnSel, itemSel) {
+    var btns = document.querySelectorAll(btnSel);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        var cat = b.dataset.cat;
+        document.querySelectorAll(itemSel).forEach(function (it) {
+          it.classList.toggle('hidden', cat !== 'all' && it.dataset.cat !== cat);
+        });
+      });
+    });
+  }
+  wireFilter('.da .foldertabs button', '#a-polagrid > figure');
+  wireFilter('.db .pills button', '#b-grid > .gitem');
+  wireFilter('.dc .seg button', '#c-mosaic > .mitem');
+
+  // C menu
+  var burger = document.getElementById('c-burger');
+  var menu = document.getElementById('c-menu');
+  burger.addEventListener('click', function () { menu.classList.toggle('on'); });
+  document.querySelectorAll('.c-mlink').forEach(function (a) {
+    a.addEventListener('click', function () { menu.classList.remove('on'); });
+  });
+
+  // reveal on scroll
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = null;
+  if (!reduced && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+  }
+  function revealCheck() {
+    document.querySelectorAll('.design.on .rv').forEach(function (el) {
+      if (io) { io.observe(el); } else { el.classList.add('in'); }
+    });
+  }
+  revealCheck();
+
+  // pause videos in non-active designs at load
+  document.querySelectorAll('.design:not(.on) video').forEach(function (v) { v.pause(); });
+})();
+</script>
+</body>
+</html>
